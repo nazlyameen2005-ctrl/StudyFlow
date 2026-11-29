@@ -1,6 +1,7 @@
 
 * {
     box-sizing: border-box;
+    margin: 0%;
 }
 
 html {
@@ -36,15 +37,15 @@ a {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--navy);
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    line-height: 1.1;
+    color: #d6ad32;
+    font-weight: 500;
+   
+    
 }
 
 .brand small {
     display: block;
-    font-size: 9px;
+    font-size: 16px;
     margin-top: 5px;
 }
 
@@ -63,13 +64,13 @@ a {
     display: flex;
     align-items: center;
     gap: 30px;
-    margin-top: 0%;
+    
 }
 
 .main-nav a {
     font-size: 20px;
-    font-weight: 600;
     color: #bfcfe0;
+    font-weight: 600;
 }
 
 .main-nav a:hover {
