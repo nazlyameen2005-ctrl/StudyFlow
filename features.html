@@ -31,24 +31,89 @@
             </div>
  </header>
 
+ <style>
+
+    * {
+        box-sizing: border-box;
+      
+    }
+
+    body {
+
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #c4d3f8;
+      
+       
+    }
+
+    .featuresPage {
+
+        max-width: 1080px;
+        margin: auto;
+    }
+
+    .topic {
+
+        text-align: center;
+        max-width: 600px;
+        padding-top: 50px;
+        margin: 50px;
+    }
+
+    .topic h1 {
+
+        font-size: 3rem;
+        color: #0f2459;
+        
+    }
+
+    .topic p {
+
+        color:  #030123;
+        font-size: 20px;
+    }
+
+    .featuresgrid {
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .picture {
+        max-width: 400px;
+        max-height: 200px;
+    }
+
+
+
+
+
+
+
+
+ </style>
+
  <body>
 
     <section class="featuresPage">
         <div class="topic">
 
             <h1>Everything You Need to Study Smarter</h1>
+            <br><br>
             <p>
                 Stay organized, build consistent habits, and walk into every exam prepared.
             </p>
 
         </div>
 
-        <div class="blocks">
+        <div class="featuresgrid">
 
             <!-- task manager -->
 
             <article class="feature-card">
-    
+
+                <img src="images/task manager.webp" alt="Task Manager image" class="picture">
                 <h2>Task and Deadline Manager</h2>
                 <p>
                     Keep all your assignments, tutorials, in one place. Prioritize daily to-dos and so you never miss a due date.
@@ -61,7 +126,8 @@
             <!-- study timetable -->
 
             <article class="feature-card">
-            
+
+                <img src="images/time table.webp" alt="Study Timetable image" class="picture">
                 <h2>Study Timetable</h2>
                 <p>
                     Plan your week with a clean schedule. Balance lectures, revision blocks, and personal downtime without overlapping commitments.
@@ -75,6 +141,7 @@
 
             <article class="feature-card">
 
+                <img src="images/pomodoro.webp" alt="Pomodoro image" class="picture">
                 <h2>Pomodoro Focus Timer</h2>
                 <p>
                     Beat procrastination using structured 25-minute focus sprints paired with short or long restorative breaks to maintain deep concentration without burnout.
@@ -88,6 +155,7 @@
 
             <article class="feature-card">
 
+                <img src="images/examcount.webp" alt="Exam Countdown image" class="picture">
                 <h2>Exam Countdown</h2>
 
                 <p>
