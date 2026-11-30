@@ -38,8 +38,8 @@ a {
     align-items: center;
     gap: 10px;
     color: #d6ad32;
-    font-weight: 500;
-   
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
     
 }
 
@@ -69,18 +69,20 @@ a {
 
 .main-nav a {
     font-size: 20px;
-    color: #bfcfe0;
+    color: #dde0bf;
     font-weight: 600;
 }
 
 .main-nav a:hover {
-    color: rgb(198, 207, 67);
+    color: #d6ad32;
 }
  
  .site-footer {
     background:  #3d0b0b;
-    color: #d9e0e6;
+    color: #dde0bf;
     padding: 20px;
+    font-size: 16px;
+    
 }
 
 .footer-inner {
@@ -91,11 +93,12 @@ a {
 }
 
 .footer-brand {
-    color: #fff;
+    color: #dde0bf;
+    font-weight: 600;
 }
 
 .footer-brand small {
-    color: #aab7c2;
+    color: #dde0bf;
 }
 
 .footer-brand .brand-logo {
@@ -105,7 +108,7 @@ a {
 }
 
 .footer-inner p {
-    font-size: 11px;
+    font-size: 13px;
     margin: 0;
 }
 
