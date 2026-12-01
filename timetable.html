@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lan="eng">
+    <head>
+        <title>Timetable | StudyFlow</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <h1 class="main-topic">Weekly Timetable</h1>
+
+        <!--form-section-->
+        <div class="main-bar">
+            <form class="selections">
+                
+                <!--day_selector-->
+                <select id ="day" required>
+                    <option value="mon">Monday</option>
+                    <option value="tue">Tuesday</option>
+                    <option value="wed">Wednesday</option>
+                    <option value="thu">Thursday</option>
+                    <option value="fri">Friday</option>
+                    <option value="sat">Saturday</option>
+                    <option value="sun">Sunday</option>
+                </select> 
+
+                <!--time_selector-->
+                <select id ="time" required>
+                    <option value="4">04:00 AM</option>
+                    <option value="5">05:00 AM</option>
+                    <option value="6">06:00 AM</option>
+                    <option value="7">07:00 AM</option>
+                    <option value="8">08:00 AM</option>
+                    <option value="9">09:00 AM</option>
+                    <option value="10">10:00 AM</option>
+                    <option value="11">11:00 AM</option>
+                    <option value="12">12:00 PM</option>
+                    <option value="1">01:00 PM</option>
+                    <option value="2">02:00 PM</option>
+                    <option value="3">03:00 PM</option>
+                    <option value="4">04:00 PM</option>
+                    <option value="5">05:00 PM</option>
+                    <option value="6">06:00 PM</option>
+                    <option value="7">07:00 PM</option>
+                    <option value="8">08:00 PM</option>
+                    <option value="9">09:00 PM</option>
+                    <option value="10">10:00 PM</option>
+                    <option value="11">11:00 PM</option>
+                </select>
+
+                <!--task_bar-->
+                <input type="text" id="task" placeholder="Task or Course..." required>
+                
+                <!--add_button-->
+                <input type="submit" id="add" value="add">
+            
+            </form>
+       
+            <!--table-->
+            <div class="timetable">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th id="time">Time</th>
+                            <th id="days">Monday</th>
+                            <th id="days">Tuesday</th>
+                            <th id="days">Wednesday</th>
+                            <th id="days">Thursday</th>
+                            <th id="days">Friday</th>
+                            <th id="days">Saturday</th>
+                            <th id="days">Sunday</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timeslots">
+                        <!--filled by javascript-->
+                    </tbody>
+                </table>
+            </div>    
+        </div>    
+    
+    
+    
+    </body>
+</html>
