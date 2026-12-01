@@ -12,44 +12,36 @@
     <style>
 
         body{
-            background-color: #f7f5db;
-            font-family: Arial, Helvetica, sans-serif;
+            background-color: #FFF8E7;
+            font-family: Arial,sans-serif;
         }
          /*image section*/
 
-        .image-section {
-            background-image: url('images/top_image.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+        .top-section {
             text-align: center;
             display:flex;
             flex-direction: column;
-            overflow:hidden;
             align-items: center;
             justify-content: center;
-            height:550px;
-            border-radius: 15px;
-            margin-top: 8px;
-            margin-left: 8px;
-            margin-right: 8px;
+            height:200px;
+            margin-top: 80px;
         }
 
-        .image-section h1 {
+        .top-section h1 {
             font-size: 50px;
             margin-bottom: 20px;
-            color: #fff;
             font-weight: bold;
-           
+            text-align: center;
+            color: #800020;
+            margin-top: 20px;
         }
 
-        .image-section p {
-            font-size: 30px;
+        .top-section p {
+            font-size: 20px;
             max-width: 500px;
-            font-weight: bold;
             margin: 0 auto;
-            color: #fff;
-            
+            color: #b19d2f;
+            margin-top: 20px;
         }
         
         
@@ -64,20 +56,18 @@
         
         /*2 grids*/
         .about-grid{
-            display:grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            display:flex;
             align-items: center;
-            
+            gap: 10px;
         }
 
         /*image*/
         .about-image img{
-            width:100%;
+            width:75%;
             height: 400px;
             object-fit: cover;
             border-radius: 15px;
-            
+            margin-left: 150px;
         }
 
         /*text*/
@@ -85,6 +75,7 @@
         .about-content{
             border-left:3px solid maroon;
             padding: 10px;
+            margin-right: 150px;
         }
 
         .about-content h2{
@@ -96,7 +87,7 @@
         }
 
         .about-content p{
-            font-size: 20px;
+            font-size: 18px;
             margin-bottom: 28px;
             
             
@@ -491,9 +482,9 @@
         </header>
 <!--image section-->
 
- <section class="image-section">
+ <section class="top-section">
             
-            <div class="content-image-section">
+            <div class="content-top-section">
                 <h1>About StudyFlow</h1>
                 <p>Helping Students To Plan Smart, Focus Deep and Achieve More</p>
                 
