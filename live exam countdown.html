@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Countdown</title>
+
+  <!--CSS style is started here-->
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f7f5db;
+      color: #8a3547;
+      padding: 5rem 2rem;
+      min-height: 500vh;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #8a3547;
+    }
+
+    form {
+      background-color: #f7f5db;
+      padding: 1.25rem;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    input, button {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input {
+      background-color: #f7f5db;
+      border: 1px solid #b19d2f;
+      color: #8a3547;
+      flex: 1;
+      min-width: 300px;
+    }
+
+    input:focus {
+      border-color: #f9e2af;
+    }
+
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      background-color: #8a3547;
+      color: #8a3547;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button[type="submit"]:hover {
+      opacity: 0.9;
+    }
+
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .exam-card {
+      background-color: #2a2a3c;
+      border-left: 4px solid #f9e2af;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .exam-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exam-date {
+      font-size: 0.82rem;
+      color: #a6adc8;
+    }
+
+    .countdown-box {
+      text-align: right;
+    }
+
+    .countdown-time {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #a6e3a1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-time.past {
+      color: #f38ba8;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #f38ba8;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+
+    .delete-btn:hover {
+      opacity: 0.8;
+    }
+
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  </style>
+
+  <!--CSS style is ended here-->
+
+</head>
+<body>
+
+  <div class="container">
+    <h2>Exam Countdown</h2>
+
+    <form id="exam-form">
+      <input type="text" id="exam-name" placeholder="Exam name (e.g., Data Structures)" required>
+      <input type="datetime-local" id="exam-date" required>
+      <button type="submit">ADD</button>
+    </form>
+
+    <div class="exam-list" id="exam-list"></div>
+  </div>
+
+<!--JS part is started here-->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('exam-form');
+      const nameInput = document.getElementById('exam-name');
+      const dateInput = document.getElementById('exam-date');
+      const examList = document.getElementById('exam-list');
+
+      let exams = [];
+
+      function formatRemaining(targetMs) {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          return { text: 'Exam started / passed', isPast: true };
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        return {
+          text: `${days}d ${hours}h ${minutes}m ${seconds}s`,
+          isPast: false
+        };
+      }
+
+      function renderExams() {
+        examList.innerHTML = '';
+
+        exams.forEach((exam) => {
+          const card = document.createElement('div');
+          card.className = 'exam-card';
+
+          const info = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'exam-name';
+          title.textContent = exam.name;
+
+          const dateLabel = document.createElement('div');
+          dateLabel.className = 'exam-date';
+          dateLabel.textContent = new Date(exam.targetMs).toLocaleString();
+
+          info.appendChild(title);
+          info.appendChild(dateLabel);
+
+          const right = document.createElement('div');
+          right.className = 'card-right';
+
+          const countdownBox = document.createElement('div');
+          countdownBox.className = 'countdown-box';
+
+          const timeEl = document.createElement('div');
+          timeEl.className = 'countdown-time';
+          timeEl.dataset.target = exam.targetMs;
+
+          const status = formatRemaining(exam.targetMs);
+          timeEl.textContent = status.text;
+          if (status.isPast) timeEl.classList.add('past');
+
+          countdownBox.appendChild(timeEl);
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'delete-btn';
+          deleteBtn.textContent = '×';
+          deleteBtn.title = 'Remove exam';
+          deleteBtn.addEventListener('click', () => {
+            exams = exams.filter((item) => item.id !== exam.id);
+            renderExams();
+          });
+
+          right.appendChild(countdownBox);
+          right.appendChild(deleteBtn);
+
+          card.appendChild(info);
+          card.appendChild(right);
+          examList.appendChild(card);
+        });
+      }
+
+      function tickCountdowns() {
+        document.querySelectorAll('.countdown-time').forEach((el) => {
+          const targetMs = Number(el.dataset.target);
+          const status = formatRemaining(targetMs);
+          el.textContent = status.text;
+          el.classList.toggle('past', status.isPast);
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const targetMs = new Date(dateInput.value).getTime();
+
+        if (!name || Number.isNaN(targetMs)) return;
+
+        exams.push({
+          id: Date.now() + Math.random(),
+          name,
+          targetMs
+        });
+
+        exams.sort((a, b) => a.targetMs - b.targetMs);
+        renderExams();
+        form.reset();
+      });
+
+      setInterval(tickCountdowns, 1000);
+    });
+  </script>
+
+<!--JS part is ended here-->
+
+</body>
+</html>
