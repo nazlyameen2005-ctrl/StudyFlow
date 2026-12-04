@@ -27,17 +27,18 @@ a {
 
 .header-inner {
     min-height: 82px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #d6ad32;
+    color: #f4edba;
     font-weight: 600;
     font-family: Arial, Helvetica, sans-serif;
     
@@ -62,7 +63,9 @@ a {
 
 .main-nav {
     display: flex;
+    grid-column: 2;
     align-items: center;
+    justify-content: center;
     gap: 30px;
     
 }
