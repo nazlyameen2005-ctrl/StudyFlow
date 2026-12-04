@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title> 
+    <link rel="stylesheet" href="task.css">
+</head>
+<body>
+       <div class="at">
+    <form>
+        <h2 id="at_header">Assignments and Tutorials</h2>
+        <select name="at_selection" id="at_selection">
+            <option value="Assignment" name="at_selection" >Assignment</option>
+            <option value="Tutoral" name="at_selection">Tutorial</option>
+        </select>
+        <input type="text" id="at_title" placeholder="Title (ex: Lab Report 2 )">
+        <input type="text" id="at_subject" placeholder="Subject (Optional )">
+        <input type="date" id="at_date">
+        <input type="submit" id="addbtn" onclick="at(); return false;" value="Add">
+    </form>
+    <textarea id="at_displayer" placeholder="No Assignments and Tutorials added yet !"></textarea>
+    </div>
+<script>
+    function at(){
+
+
+        var at_selection=document.getElementById("at_selection").value;
+        var at_title=document.getElementById("at_title").value;
+        var at_subject=document.getElementById("at_subject").value;
+        var at_date=document.getElementById("at_date").value;
+
+        if(at_title.trim()===""){
+            alert("please enter a Title !");
+            return;
+        }
+
+        document.getElementById("at_displayer").value+="📌"+at_date +"   "+ at_selection +"  💻 "+at_title+"   "+at_subject+"\n";
+
+        var at_selection=document.getElementById("at_selection").selectedIndex=0;
+        var at_title=document.getElementById("at_title").value="";
+        var at_subject=document.getElementById("at_subject").value="";
+        var at_date=document.getElementById("at_date").value=" ";
+    }
+</script>
+    
+</body>
+</html>
