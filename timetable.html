@@ -1,16 +1,186 @@
 <!DOCTYPE html>
-<html lan="eng">
+<html lang="eng">
     <head>
         <title>Timetable | StudyFlow</title>
         <link rel="stylesheet" href="style.css">
+        
+        <style>
+            body{
+                background-color: #FFF8E7;
+                font-family: Arial,sans-serif;   
+            }
+
+            .main-topic{
+                text-align:center;
+                font-weight:bold;
+                font-size:30px;
+                color:#800020;
+                margin-top:60px;
+                margin-bottom: 20px;
+            }
+
+            .main-bar{
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+            .selections{
+                background-color: white;
+                border-radius: 10px;
+                border-top: 6px solid #b19d2f;
+                padding: 16px 20px;
+                display: flex;
+                justify-content: center;
+                margin-bottom: 20px;
+                gap:15px;
+            }
+
+            #day,
+            #time-range{
+                background-color: white;
+                border: 1px solid #ccc;
+                padding: 10px 14px;
+                border-radius: 8px;
+                font-size: 16px;
+                border-top:3px solid #b19d2f;
+                width:150px;
+            } 
+            
+            #task{
+                flex:1;
+                background-color: white;
+                border: 1px solid #ccc;
+                padding: 10px 14px;
+                border-radius: 8px;
+                font-size: 16px;
+                border-top:3px solid #b19d2f;
+                width:45%;
+            } 
+            
+            .selections button[type="submit"]{
+                background-color: #b19d2f;
+                padding: 10px;
+                border-radius: 8px;
+                font-size: 16px;
+            }
+
+            .selections button[type="submit"]:hover{
+                background-color: #800020;
+                color:white;
+            }
+
+            .timetable{
+                background-color: white;
+                border: 1px solid maroon;
+                border-radius: 10px;
+                border-top: 4px solid #b19d2f;
+                margin-bottom: 30px;
+                overflow:hidden;
+                padding: 0;
+                width: 100%;
+            }
+
+            .timetable table{
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+            }
+
+            .timetable th{
+                background-color: #ccc;
+                color: #800020;
+                padding: 14px 8px;
+                text-align: center;
+                font-size: 18px;
+                font-weight: 600;
+                border: 1px solid maroon;
+            }
+
+            .timetable th#time{
+                color:black;
+                width: 120px;
+            }
+
+            #tablebody td{
+                padding: 8px;
+                height: 65px;
+                vertical-align: top;
+                background-color: white;
+                border: 1px solid maroon;
+            }
+
+            /*time cells*/
+            #tablebody td.time-cell{
+                background-color: #ccc;
+                padding: 10px 6px;
+                font-weight:600;
+                font-size: 16px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            /*task notes*/
+            .task-note{
+                background-color: #FFF8E7;
+                padding: 4px 6px;
+                border-radius: 4px;
+                margin-bottom: 6px;
+                border-left: 4px solid #b19d2f;
+                color: #800020;
+                word-break: break-word;
+                justify-content: space-between;
+                text-align: left;
+                position:relative;
+            }
+
+            .task-note:last-child{
+                margin-bottom: 0;
+            }
+
+            /*delete button*/
+            .delete-btn{
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 0 ;
+                position: absolute;
+                top: 1px;
+                right: 6px;
+                font-size: 16px;
+            }
+            
+            .delete-btn:hover{
+                color: red;
+            }
+
+        </style>
     </head>
 
     <body>
 
-        <h1 class="main-topic">Weekly Timetable</h1>
+        <!--header-->
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="dashboard.html">
+                    <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif"></span>
+                    <span>RUHUNA<small>Study Flow</small></span>
+                </a>
 
-        <!--form-section-->
+		
+
+                <nav class="main-nav">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="features.html">Features</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                
+            </div>
+        </header>
+        
         <div class="main-bar">
+            <h1 class="main-topic">Weekly Timetable</h1>
+            
+            <!--form-section-->
             <form class="selections">
                 
                 <!--day_selector-->
@@ -25,60 +195,146 @@
                 </select> 
 
                 <!--time_selector-->
-                <select id ="time" required>
-                    <option value="4">04:00 AM</option>
-                    <option value="5">05:00 AM</option>
-                    <option value="6">06:00 AM</option>
-                    <option value="7">07:00 AM</option>
-                    <option value="8">08:00 AM</option>
-                    <option value="9">09:00 AM</option>
-                    <option value="10">10:00 AM</option>
-                    <option value="11">11:00 AM</option>
-                    <option value="12">12:00 PM</option>
-                    <option value="1">01:00 PM</option>
-                    <option value="2">02:00 PM</option>
-                    <option value="3">03:00 PM</option>
-                    <option value="4">04:00 PM</option>
-                    <option value="5">05:00 PM</option>
-                    <option value="6">06:00 PM</option>
-                    <option value="7">07:00 PM</option>
-                    <option value="8">08:00 PM</option>
-                    <option value="9">09:00 PM</option>
-                    <option value="10">10:00 PM</option>
-                    <option value="11">11:00 PM</option>
+                <select id ="time-range" required>
+                    <option value="04:00 AM">04:00 AM</option>
+                    <option value="05:00 AM">05:00 AM</option>
+                    <option value="06:00 AM">06:00 AM</option>
+                    <option value="07:00 AM">07:00 AM</option>
+                    <option value="08:00 AM">08:00 AM</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                    <option value="06:00 PM">06:00 PM</option>
+                    <option value="07:00 PM">07:00 PM</option>
+                    <option value="08:00 PM">08:00 PM</option>
+                    <option value="09:00 PM">09:00 PM</option>
+                    <option value="10:00 PM">10:00 PM</option>
+                    <option value="11:00 PM">11:00 PM</option>
                 </select>
 
                 <!--task_bar-->
                 <input type="text" id="task" placeholder="Task or Course..." required>
                 
                 <!--add_button-->
-                <input type="submit" id="add" value="add">
-            
+                <button type="submit" value="add">Add </button>
             </form>
        
             <!--table-->
             <div class="timetable">
-                <table class="table">
+                <table>
+                    <!--table header-->
                     <thead>
+                        <!--header row-->
                         <tr>
+                            <!--header cells-->
                             <th id="time">Time</th>
-                            <th id="days">Monday</th>
-                            <th id="days">Tuesday</th>
-                            <th id="days">Wednesday</th>
-                            <th id="days">Thursday</th>
-                            <th id="days">Friday</th>
-                            <th id="days">Saturday</th>
-                            <th id="days">Sunday</th>
+                            <th >Monday</th>
+                            <th >Tuesday</th>
+                            <th >Wednesday</th>
+                            <th >Thursday</th>
+                            <th >Friday</th>
+                            <th >Saturday</th>
+                            <th >Sunday</th>
                         </tr>
                     </thead>
-                    <tbody id="timeslots">
-                        <!--filled by javascript-->
+
+                    <!--tablebody-->
+                    <tbody id="tablebody">
+                            <!--filled by javascript-->
                     </tbody>
                 </table>
             </div>    
         </div>    
     
-    
-    
+    <!--footer-->
+        <footer class="site-footer">
+                <div class="container footer-inner">
+                    <a class="brand footer-brand" href="dashboard.html">
+                        <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif"></span>
+                        <span>RUHUNA <small>Study Flow</small></span>
+                    </a>
+                    <p> Group 8 - University of Ruhuna</p>
+                    <p> 2026 Ruhuna Study flow</p>
+                </div>
+        </footer>
+
+        <script>
+
+            //arrays for days and time
+            const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+            const timeslots = ["04:00 AM", "05:00 AM", "06:00 AM", "07:00 AM", "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM", "09:00 PM", "10:00 PM", "11:00 PM"];
+
+            //variables for the form
+            const form = document.querySelector(".selections");
+            const daySelect = document.getElementById("day");
+            const timeSelect = document.getElementById("time-range");
+            const taskInput = document.getElementById("task");
+
+            //variable for table time
+            const times = document.getElementById("tablebody");
+
+            //rows from 4 AM to 11 PM
+            for (let i = 0; i < timeslots.length; i++) {
+                const row = document.createElement("tr");   //row for each time slot
+                const timeCell = document.createElement("td");  //cell for a particular time slot
+                timeCell.className = "time-cell";
+                timeCell.textContent = timeslots[i] ;   //displaying the time
+                row.appendChild(timeCell);  //adding the time cell to the row
+
+                //cells for each day
+                for (let j = 0; j < days.length; j++) {
+                    const cell = document.createElement("td");   //cell for each day
+                    cell.id = days[j] + "-" + timeslots[i];  //setting the id for each cell
+                    row.appendChild(cell);  //adding the cell to the row
+                }
+                times.appendChild(row);   //adding the row to the table body
+            }
+
+            //Add task to the table
+            form.addEventListener("submit", function(event) {
+                event.preventDefault();  //preventing the default form submission
+
+                const selectedDay = daySelect.value;  //getting the selected day
+                const selectedTime = timeSelect.value;  //getting the selected time
+                const task = taskInput.value;  //getting the task input
+
+                if(task.trim() === "") {  //checking if the task input is empty
+                    alert("Please enter a task or course.");
+                    return false;
+                }
+
+                const cellId = selectedDay + "-" + selectedTime ;  //creating the cell id
+                const selectedcell = document.getElementById(cellId);  //getting the cell by id
+                if(selectedcell) {
+                    const Note = document.createElement("div");  //creating a ndivision for the task
+                    Note.className = "task-note"; 
+                    Note.textContent = task;  //setting the task text
+                    selectedcell.appendChild(Note);    //adding the task to the cell
+
+                //delete task
+                const delBtn = document.createElement("button");  //creating a delete button
+                delBtn.type = "button";  
+                delBtn.innerHTML = "x";  
+                delBtn.className = "delete-btn";
+                delBtn.addEventListener("click", function() {  //adding an event listener to the delete button
+                    Note.remove();  //removing the task from the cell
+                });
+                Note.appendChild(delBtn);
+                } else {
+                    alert("Invalid cell selection.");
+                }
+                taskInput.value = "";
+                taskInput.focus();
+
+            });
+
+
+        </script>
     </body>
 </html>
