@@ -25,27 +25,26 @@ a {
 
 .header-inner {
     min-height: 82px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    padding: 15px 0;
+    gap: 20px;
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--navy, #ffffff);
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    line-height: 1.1;
+    color: #f4edba;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    
 }
 
 .brand small {
     display: block;
-    font-size: 9px;
+    font-size: 16px;
     margin-top: 5px;
 }
 
@@ -55,24 +54,23 @@ a {
 }
 
 .logo {
-    max-width: 50px;
-    max-height: 50px;
+    max-width: 80px;
+    max-height: 80px;
 }
 
 .main-nav {
     display: flex;
+    grid-column: 2;
     align-items: center;
-    gap: 30px;
-    order: 3;
-    width: 100%;
     justify-content: center;
-    flex-wrap: wrap;
+    gap: 30px;
+    
 }
 
 .main-nav a {
     font-size: 20px;
+    color: #dde0bf;
     font-weight: 600;
-    color: #bfcfe0;
 }
 
 .main-nav a:hover {
@@ -211,10 +209,11 @@ main {
 
 /* Footer styles */
 .site-footer {
-    background: #3d0b0b;
-    color: #d9e0e6;
+    background:  #3d0b0b;
+    color: #dde0bf;
     padding: 20px;
-    margin-top: 40px;
+    font-size: 16px;
+    
 }
 
 .footer-inner {
@@ -225,12 +224,14 @@ main {
 }
 
 .footer-brand {
-    color: #fff;
+    color: #dde0bf;
+    font-weight: 600;
 }
 
 .footer-brand small {
-    color: #aab7c2;
+    color: #dde0bf;
 }
+
 
 .footer-brand .brand-logo {
     background: #fff;
@@ -239,7 +240,7 @@ main {
 }
 
 .footer-inner p {
-    font-size: 11px;
+    font-size: 13px;
     margin: 0;
 }
 
