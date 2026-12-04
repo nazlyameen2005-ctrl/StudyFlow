@@ -81,7 +81,7 @@ a {
 }
  
  .site-footer {
-    background:  #3d0b0b;
+    background:  #4e0f0f;
     color: #dde0bf;
     padding: 20px;
     font-size: 16px;
@@ -129,7 +129,7 @@ a {
     }
 
 
-(max-width: 560px){
+@media (max-width: 560px){
 
 .header-inner {
         justify-content: center;
@@ -151,6 +151,5 @@ a {
 .footer-inner {
        column-count: 3;
     }
+
 }
-
-
