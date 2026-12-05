@@ -45,6 +45,7 @@
 
 #at_displayer{
     width: 100%;
+    min-height:400px ;
     margin-top:8px;
     box-sizing: border-box;
     border:none;
