@@ -1,13 +1,13 @@
 :root {
   --bg-canvas: #EAEFEA;
-  --bg-card: #F4F6F2;
-  --bg-input: #FFFFFF;
+  --bg-card: white;
+  --bg-input: #FFFDF7;
   --burgundy: #6B1D1D;
   --burgundy-dark: #4E1313;
   --burgundy-light: rgba(107, 29, 29, 0.08);
   --gold: #C99A2E;
   --gold-soft: rgba(201, 154, 46, 0.16);
-  --text-main: #2D2A2A;
+  --text-main: #6B1D1D;
   --text-muted: #6E726E;
   --border-subtle: #DCE2DC;
   --shadow-card: 0 10px 28px rgba(45, 42, 42, 0.07);
@@ -23,12 +23,11 @@
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-main);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #FFF8E7;
+    color: #333;
 }
+
 
 .navbar {
   background-color: var(--bg-card);
@@ -116,9 +115,9 @@ body {
 
 .form-group label {
   display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--burgundy);
   margin-bottom: 0.45rem;
 }
 
