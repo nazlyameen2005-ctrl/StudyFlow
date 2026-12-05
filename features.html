@@ -9,6 +9,124 @@
 
     <link rel="stylesheet" href="style.css">
     
+    <style>
+
+        * {
+            box-sizing: border-box;
+        
+        }
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f7f5db;
+            
+        }
+
+        .featuresPage {
+
+            max-width: 1080px;
+            margin: 0 auto;
+            
+        }
+
+        .topic {
+
+            text-align: center;
+            max-width: 600px;
+            padding-top: 50px;
+            margin: 20px auto 50px auto;
+            text-align: center;
+        }
+
+        .topic h1 {
+
+            font-size: 3rem;
+            color: #6b0606;
+            text-align: center;
+            
+        }
+
+        .topic p {
+
+            color:  #b19d2f;
+            font-size: 20px;
+        }
+
+        
+        .featuresgrid {
+
+            display: grid;
+            grid-template-columns: repeat(2, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+
+        }
+
+        .picture {
+
+            max-width: 450px;
+            max-height: 250px;
+        }
+
+        .featurecard {
+
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            border-top: 5px solid #D4AF37;
+            margin: 20px;
+            align-items: center;
+            padding-left: 60px;
+            
+        }
+
+
+        .featurecard h2 {
+                
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #5c4415;
+        }
+
+        .featurecard p {
+
+            color:#3f3e3e;
+            font-size: 0.95rem;
+        }
+
+        a.link {
+
+            margin-top: 15px;
+            color: #D4AF37;
+            font-weight: 600;
+        }
+
+        a.link:hover {
+
+            color: #7a4839;
+        }
+
+        .navbar {
+                text-align: center ;
+        }
+
+        .studylogo {
+            max-width: 350px;
+            content: center;
+        }
+
+        .studyflowLogo {
+            display: flex;
+            justify-content: center;
+            margin: 50px auto 10px auto;
+        }
+
+
+    </style>
+
+</head>
 
  <header class="site-header">
             <div class="container header-inner">
@@ -25,123 +143,20 @@
                     <a href="about.html">About</a>
                     <a href="contact.html">Contact</a>
                 </nav>
+
+                
                 
             </div>
+            
  </header>
 
- <style>
-
-    * {
-        box-sizing: border-box;
-      
-    }
-
-    body {
-
-        font-family: Arial, Helvetica, sans-serif;
-        background-color: #f7f5db;
-        
-    }
-
-    .featuresPage {
-
-        max-width: 1080px;
-        margin: 0 auto;
-        
-    }
-
-    .topic {
-
-        text-align: center;
-        max-width: 600px;
-        padding-top: 50px;
-        margin: 100px auto 50px auto;
-        text-align: center;
-    }
-
-    .topic h1 {
-
-        font-size: 3rem;
-        color: #6b0606;
-        text-align: center;
-        
-    }
-
-    .topic p {
-
-        color:  #b19d2f;
-        font-size: 20px;
-    }
-
-     
-    .featuresgrid {
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(240px, 1fr));
-        gap: 24px;
-        margin-bottom: 60px;
-
-    }
-
-    .picture {
-
-        max-width: 450px;
-        max-height: 250px;
-    }
-
-    .featurecard {
-
-        background-color: #ffffff;
-        border-radius: 14px;
-        padding: 20px;
-        border-top: 5px solid #D4AF37;
-        margin: 20px;
-        align-items: center;
-        padding-left: 60px;
-        
-    }
-
-
-    .featurecard h2 {
-            
-        font-size: 20px;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-        color: #5c4415;
-    }
-
-    .featurecard p {
-
-        color:#3f3e3e;
-        font-size: 0.95rem;
-    }
-
-    a.link {
-
-        margin-top: 15px;
-        color: #D4AF37;
-        font-weight: 600;
-    }
-
-    a.link:hover {
-
-        color: #7a4839;
-    }
-
-    .navbar {
-            text-align: center ;
-    }
-
-
-
-
-
-
-
-
- </style>
-
+ 
  <body>
+
+    <div class="studyflowLogo">
+        <img class="studylogo" src="images/logo.png" alt="studyflow logo">
+    </div>
+    
 
     <section class="featuresPage">
         <div class="topic">
