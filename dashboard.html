@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -13,18 +12,250 @@
         
     </style>
 
+        #widget-pomodoro .buttons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        #widget-pomodoro .pomodoro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 380px;
+            padding: 25px 15px;
+            position: relative;
+            margin: 25px auto;
+            text-align: center;
+            border-radius: 15px;
+            background-color: #FAF6F0;
+            border-top: 8px solid #D4AF37;
+            border-bottom: 8px solid #D4AF37;
+        }
+
+        #widget-pomodoro .button-container {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        #widget-pomodoro .button {
+            background-color: #621010;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #widget-pomodoro .button.active,
+        #widget-pomodoro .button:hover {
+            background-color: #846b1c;
+        }
+
+        #widget-pomodoro .timerdisplay {
+            font-size: 4.5rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #widget-pomodoro .time {
+            font-size: 100%;
+            margin: 0;
+        }
+
+        #widget-pomodoro #start,
+        #widget-pomodoro #stop {
+            background-color: #4e0f0f;
+            color: #ffe8ee;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 5px;
+            border: none;
+        }
+
+        #widget-pomodoro #start {
+            margin-left: 0;
+        }
+
+        #widget-pomodoro #stop:hover {
+            background-color: rgb(132, 3, 3);
+        }
+
+        #widget-pomodoro #start:hover {
+            background-color: rgb(15, 104, 76);
+        }
+
+        /* ================= 4. TIMETABLE STYLES (SCOPED) ================= */
+        #widget-timetable .main-topic {
+            text-align: center;
+            font-weight: bold;
+            font-size: 30px;
+            color: #800020;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        #widget-timetable .main-bar {
+            max-width: 100%;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+        }
+
+        #widget-timetable .selections {
+            background-color: white;
+            border-radius: 10px;
+            border-top: 6px solid #b19d2f;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        #widget-timetable #day,
+        #widget-timetable #time-range {
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            border-top: 3px solid #b19d2f;
+            width: 150px;
+        }
+
+        #widget-timetable #task {
+            flex: 1;
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            border-top: 3px solid #b19d2f;
+            min-width: 220px;
+        }
+
+        #widget-timetable .selections button[type="submit"] {
+            background-color: #b19d2f;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #widget-timetable .selections button[type="submit"]:hover {
+            background-color: #800020;
+            color: white;
+        }
+
+        #widget-timetable .timetable {
+            background-color: white;
+            border: 1px solid maroon;
+            border-radius: 10px;
+            border-top: 4px solid #b19d2f;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 0;
+            width: 100%;
+        }
+
+        #widget-timetable .timetable table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        #widget-timetable .timetable th {
+            background-color: #ccc;
+            color: #800020;
+            padding: 14px 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            border: 1px solid maroon;
+        }
+
+        #widget-timetable .timetable th#time {
+            color: black;
+            width: 120px;
+        }
+
+        #widget-timetable #tablebody td {
+            padding: 8px;
+            height: 65px;
+            vertical-align: top;
+            background-color: white;
+            border: 1px solid maroon;
+        }
+
+        #widget-timetable #tablebody td.time-cell {
+            background-color: #ccc;
+            padding: 10px 6px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        #widget-timetable .task-note {
+            background-color: #FFF8E7;
+            padding: 4px 22px 4px 6px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            border-left: 4px solid #b19d2f;
+            color: #800020;
+            word-break: break-word;
+            text-align: left;
+            position: relative;
+        }
+
+        #widget-timetable .task-note:last-child {
+            margin-bottom: 0;
+        }
+
+        #widget-timetable .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            position: absolute;
+            top: 1px;
+            right: 6px;
+            font-size: 16px;
+        }
+
+        #widget-timetable .delete-btn:hover {
+            color: red;
+        }
+
+        .site-header {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
 </head>
 
 <body>
 
 <!--header section-->
-
- <header class="site-header">
+<header class="site-header">
             <div class="container header-inner">
                 <a class="brand" href="dashboard.html">
-                    <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif" alt="Ruhuna Study Flow Logo"></span>
+                    <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif"></span>
                     <span>RUHUNA<small>Study Flow</small></span>
                 </a>
+
+		
 
                 <nav class="main-nav">
                     <a href="dashboard.html">Dashboard</a>
@@ -32,15 +263,26 @@
                     <a href="about.html">About</a>
                     <a href="contact.html">Contact</a>
                 </nav>
-
+                
             </div>
  </header>
 
 <!--page content goes here-->
+<main class="page-content">
+    <div class="dashboard-wrapper">
 
- <main class="page-content"></main>
+        <!-- FEATURE 1: POMODORO TIMER -->
+        <section id="widget-pomodoro" class="dashboard-card">
+            <div class="border">
+                <div class="container">
+                    <div class="timer">
+                        <h1 class="pomodoroTimer">Pomodoro Timer</h1>
 
-<!--footer section-->
+                        <div class="button-container">
+                            <button class="button" id="pomodoro-session">Pomodoro</button>
+                            <button class="button" id="shortbrk">Short</button>
+                            <button class="button" id="longbrk">Long</button>
+                        </div>
 
  <footer class="site-footer">
                 <div class="container footer-inner">
@@ -50,8 +292,447 @@
                     </a>
                     <p style="text-align:center;"> ©Group 8 - University of Ruhuna | 2026 Ruhuna Study flow </p>
                 </div>
- </footer>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN STACK: TASKS + EXAM COUNTDOWN -->
+        <div class="dashboard-card" style="display: flex; flex-direction: column; gap: 24px;">
+
+            <!-- FEATURE 2: ASSIGNMENTS AND TUTORIALS -->
+            <section id="widget-tasks">
+                <div class="at">
+                    <form>
+                        <h2 id="at_header">Assignments and Tutorials</h2>
+                        <select name="at_selection" id="at_selection">
+                            <option value="Assignment" name="at_selection">Assignment</option>
+                            <option value="Tutoral" name="at_selection">Tutorial</option>
+                        </select>
+                        <input type="text" id="at_title" placeholder="Title (ex: Lab Report 2 )">
+                        <input type="text" id="at_subject" placeholder="Subject (Optional )">
+                        <input type="date" id="at_date">
+                        <input type="submit" id="addbtn" onclick="at(); return false;" value="Add">
+                    </form>
+                    <textarea id="at_displayer" placeholder="No Assignments and Tutorials added yet !"></textarea>
+                </div>
+            </section>
+
+            <!-- FEATURE 3: EXAM COUNTDOWN -->
+            <section id="widget-countdown">
+                <div class="container">
+                    <h2>Exam Countdown</h2>
+
+                    <form id="exam-form">
+                        <input type="text" id="exam-name" placeholder="Exam name (e.g., Data Structures)" required>
+                        <input type="datetime-local" id="exam-date" required>
+                        <button type="submit">ADD</button>
+                    </form>
+
+                    <div class="exam-list" id="exam-list"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- FEATURE 4: WEEKLY TIMETABLE (FULL WIDTH) -->
+        <section id="widget-timetable" class="dashboard-card full-width">
+            <div class="main-bar">
+                <h1 class="main-topic">Weekly Timetable</h1>
+                
+                <!--form-section-->
+                <form class="selections">
+                    <!--day_selector-->
+                    <select id="day" required>
+                        <option value="mon">Monday</option>
+                        <option value="tue">Tuesday</option>
+                        <option value="wed">Wednesday</option>
+                        <option value="thu">Thursday</option>
+                        <option value="fri">Friday</option>
+                        <option value="sat">Saturday</option>
+                        <option value="sun">Sunday</option>
+                    </select> 
+
+                    <!--time_selector-->
+                    <select id="time-range" required>
+                        <option value="04:00 AM">04:00 AM</option>
+                        <option value="05:00 AM">05:00 AM</option>
+                        <option value="06:00 AM">06:00 AM</option>
+                        <option value="07:00 AM">07:00 AM</option>
+                        <option value="08:00 AM">08:00 AM</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                        <option value="06:00 PM">06:00 PM</option>
+                        <option value="07:00 PM">07:00 PM</option>
+                        <option value="08:00 PM">08:00 PM</option>
+                        <option value="09:00 PM">09:00 PM</option>
+                        <option value="10:00 PM">10:00 PM</option>
+                        <option value="11:00 PM">11:00 PM</option>
+                    </select>
+
+                    <!--task_bar-->
+                    <input type="text" id="task" placeholder="Task or Course..." required>
+                    
+                    <!--add_button-->
+                    <button type="submit" value="add">Add </button>
+                </form>
+           
+                <!--table-->
+                <div class="timetable">
+                    <table>
+                        <!--table header-->
+                        <thead>
+                            <!--header row-->
+                            <tr>
+                                <!--header cells-->
+                                <th id="time">Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                                <th>Sunday</th>
+                            </tr>
+                        </thead>
+
+                        <!--tablebody-->
+                        <tbody id="tablebody">
+                            <!--filled by javascript-->
+                        </tbody>
+                    </table>
+                </div>    
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!--footer section-->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <a class="brand footer-brand" href="dashboard.html">
+            <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif" alt="Ruhuna Study Flow Logo"></span>
+            <span>RUHUNA <small>Study Flow</small></span>
+        </a>
+        <p> Group 8 - University of Ruhuna</p>
+        <p>2026 Ruhuna Study flow</p>
+    </div>
+</footer>
+
+<!-- ================= FEATURE SCRIPTS (UNCHANGED) ================= -->
+
+<!-- 1. Assignments & Tutorials Script -->
+<script>
+    function at(){
+        var at_selection=document.getElementById("at_selection").value;
+        var at_title=document.getElementById("at_title").value;
+        var at_subject=document.getElementById("at_subject").value;
+        var at_date=document.getElementById("at_date").value;
+
+        if(at_title.trim()===""){
+            alert("please enter a Title !");
+            return;
+        }
+
+        document.getElementById("at_displayer").value+="📌"+at_date +"   "+ at_selection +"  💻 "+at_title+"   "+at_subject+"\n";
+
+        var at_selection=document.getElementById("at_selection").selectedIndex=0;
+        var at_title=document.getElementById("at_title").value="";
+        var at_subject=document.getElementById("at_subject").value="";
+        var at_date=document.getElementById("at_date").value=" ";
+    }
+</script>
+
+<!-- 2. Weekly Timetable Script -->
+<script>
+    //arrays for days and time
+    const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    const timeslots = ["04:00 AM", "05:00 AM", "06:00 AM", "07:00 AM", "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM", "09:00 PM", "10:00 PM", "11:00 PM"];
+
+    //variables for the form
+    const form = document.querySelector(".selections");
+    const daySelect = document.getElementById("day");
+    const timeSelect = document.getElementById("time-range");
+    const taskInput = document.getElementById("task");
+
+    //variable for table time
+    const times = document.getElementById("tablebody");
+
+    //rows from 4 AM to 11 PM
+    for (let i = 0; i < timeslots.length; i++) {
+        const row = document.createElement("tr");   //row for each time slot
+        const timeCell = document.createElement("td");  //cell for a particular time slot
+        timeCell.className = "time-cell";
+        timeCell.textContent = timeslots[i] ;   //displaying the time
+        row.appendChild(timeCell);  //adding the time cell to the row
+
+        //cells for each day
+        for (let j = 0; j < days.length; j++) {
+            const cell = document.createElement("td");   //cell for each day
+            cell.id = days[j] + "-" + timeslots[i];  //setting the id for each cell
+            row.appendChild(cell);  //adding the cell to the row
+        }
+        times.appendChild(row);   //adding the row to the table body
+    }
+
+    //Add task to the table
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();  //preventing the default form submission
+
+        const selectedDay = daySelect.value;  //getting the selected day
+        const selectedTime = timeSelect.value;  //getting the selected time
+        const task = taskInput.value;  //getting the task input
+
+        if(task.trim() === "") {  //checking if the task input is empty
+            alert("Please enter a task or course.");
+            return false;
+        }
+
+        const cellId = selectedDay + "-" + selectedTime ;  //creating the cell id
+        const selectedcell = document.getElementById(cellId);  //getting the cell by id
+        if(selectedcell) {
+            const Note = document.createElement("div");  //creating a ndivision for the task
+            Note.className = "task-note"; 
+            Note.textContent = task;  //setting the task text
+            selectedcell.appendChild(Note);    //adding the task to the cell
+
+        //delete task
+        const delBtn = document.createElement("button");  //creating a delete button
+        delBtn.type = "button";  
+        delBtn.innerHTML = "x";  
+        delBtn.className = "delete-btn";
+        delBtn.addEventListener("click", function() {  //adding an event listener to the delete button
+            Note.remove();  //removing the task from the cell
+        });
+        Note.appendChild(delBtn);
+        } else {
+            alert("Invalid cell selection.");
+        }
+        taskInput.value = "";
+        taskInput.focus();
+    });
+</script>
+
+<!-- 3. Exam Countdown Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('exam-form');
+      const nameInput = document.getElementById('exam-name');
+      const dateInput = document.getElementById('exam-date');
+      const examList = document.getElementById('exam-list');
+
+      let exams = [];
+
+      function formatRemaining(targetMs) {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          return { text: 'Exam started / passed', isPast: true };
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        return {
+          text: `${days}d ${hours}h ${minutes}m ${seconds}s`,
+          isPast: false
+        };
+      }
+
+      function renderExams() {
+        examList.innerHTML = '';
+
+        exams.forEach((exam) => {
+          const card = document.createElement('div');
+          card.className = 'exam-card';
+
+          const info = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'exam-name';
+          title.textContent = exam.name;
+
+          const dateLabel = document.createElement('div');
+          dateLabel.className = 'exam-date';
+          dateLabel.textContent = new Date(exam.targetMs).toLocaleString();
+
+          info.appendChild(title);
+          info.appendChild(dateLabel);
+
+          const right = document.createElement('div');
+          right.className = 'card-right';
+
+          const countdownBox = document.createElement('div');
+          countdownBox.className = 'countdown-box';
+
+          const timeEl = document.createElement('div');
+          timeEl.className = 'countdown-time';
+          timeEl.dataset.target = exam.targetMs;
+
+          const status = formatRemaining(exam.targetMs);
+          timeEl.textContent = status.text;
+          if (status.isPast) timeEl.classList.add('past');
+
+          countdownBox.appendChild(timeEl);
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'delete-btn';
+          deleteBtn.textContent = '×';
+          deleteBtn.title = 'Remove exam';
+          deleteBtn.addEventListener('click', () => {
+            exams = exams.filter((item) => item.id !== exam.id);
+            renderExams();
+          });
+
+          right.appendChild(countdownBox);
+          right.appendChild(deleteBtn);
+
+          card.appendChild(info);
+          card.appendChild(right);
+          examList.appendChild(card);
+        });
+      }
+
+      function tickCountdowns() {
+        document.querySelectorAll('.countdown-time').forEach((el) => {
+          const targetMs = Number(el.dataset.target);
+          const status = formatRemaining(targetMs);
+          el.textContent = status.text;
+          el.classList.toggle('past', status.isPast);
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const targetMs = new Date(dateInput.value).getTime();
+
+        if (!name || Number.isNaN(targetMs)) return;
+
+        exams.push({
+          id: Date.now() + Math.random(),
+          name,
+          targetMs
+        });
+
+        exams.sort((a, b) => a.targetMs - b.targetMs);
+        renderExams();
+        form.reset();
+      });
+
+      setInterval(tickCountdowns, 1000);
+    });
+</script>
+
+<!-- 4. Pomodoro Timer Script -->
+<script>
+    let pomodoro = document.getElementById("pomodorotimer");
+    let short = document.getElementById("shorttime");
+    let long = document.getElementById("longtime"); 
+    let timers = document.querySelectorAll(".timerdisplay");
+    let session = document.getElementById("pomodoro-session");
+    let shortbreak = document.getElementById("shortbrk");
+    let longbreak = document.getElementById("longbrk");
+    let stopbtn = document.getElementById("stop");
+    let startbtn = document.getElementById("start");
+    let button = document.getElementById(".button");
+
+    let currentTimer = pomodoro; //// set default pomodoro so "Start" works on load
+    let myIntervel = null;
+
+    // The defult timer
+    function showDefultTimer() {
+        pomodoro.style.display = "block"
+        short.style.display = "none"
+        long.style.display = "none"
+    }
+
+    showDefultTimer()
+
+    function hideAll() {
+        timers.forEach((timer)=> {
+            timer.style.display = "none"
+        })
+    }
+
+    session.addEventListener("click", () => {
+        hideAll()
+        pomodoro.style.display = "block"
+        session.classList.add("active")
+        shortbreak.classList.remove("active")
+        longbreak.classList.remove("active")
+        currentTimer = pomodoro;
+    })
+
+    shortbreak.addEventListener("click", () => {
+        hideAll()
+        short.style.display = "block"
+        session.classList.remove("active")
+        shortbreak.classList.add("active")
+        longbreak.classList.remove("active")
+        currentTimer = short;
+    })
+
+    longbreak.addEventListener("click", () => {
+        hideAll()
+        long.style.display = "block"
+        session.classList.remove("active")
+        shortbreak.classList.remove("active")
+        longbreak.classList.add("active")
+        currentTimer = long;
+    })
+
+    //start timer when click
+    function startTimer(timerdisplay){
+        if(myIntervel) {
+            clearInterval(myIntervel)
+        }
+
+        timerDuration = timerdisplay.getAttribute("data-duration").split(":")[0]
+
+        let durationInMilliseconds = timerDuration * 60 * 1000
+        let endTimestamp = Date.now() + durationInMilliseconds
+
+        myIntervel = setInterval(() => {
+            const timeRemaining = new Date(endTimestamp - Date.now())
+            
+            if(timeRemaining <= 0) {
+                clearInterval(myIntervel)
+                timerdisplay.textContent = "00:00"
+
+                const alarm = new Audio("https://www.freespecialeffects.co.uk/soundfx/scifi/electronic.wav")
+                alarm.play()
+            } else {
+                const minutes = Math.floor(timeRemaining/60000)
+                const seconds = ((timeRemaining % 60000) / 1000).toFixed(0)
+                const formattedTime = `${minutes}:${seconds
+                    .toString()
+                    .padStart(2,"0")}`;
+                timerdisplay.textContent = formattedTime   
+            }
+        }, 1000)
+    }
+
+    startbtn.addEventListener("click", ()=>{
+        if(currentTimer) {
+            startTimer(currentTimer)
+        }
+    })
+
+    stopbtn.addEventListener("click", ()=>{
+        if(currentTimer) {
+            clearInterval(myIntervel)
+        }
+    })
+</script>
 
 </body>
-
 </html>
