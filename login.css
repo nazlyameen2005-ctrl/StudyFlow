@@ -239,9 +239,9 @@ body {
   background: rgba(201, 154, 46, 0.28);
 }
 
-site-footer {
-  background-color: #541010;
-  color: #EAEFEA;
+.site-footer {
+  background-color: #420808;
+  color: #F2ECEB;
   padding: 1.35rem 2.5rem;
   margin-top: auto;
   display: grid;
@@ -261,7 +261,8 @@ site-footer {
 .footer-logo {
   width: 38px;
   height: 38px;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
 .footer-brand-text {
