@@ -28,8 +28,8 @@ function handleSignIn(event) {
 const userName = formatDisplayName(identifierInput);
   localStorage.setItem("studyflow_username", userName);
 
-  // Change "dashboard.html" to your dashboard file name if different
-  window.location.href = "dashboard.html";
+  // Change "common page.html" to your dashboard file name if different
+  window.location.href = "common page.html";
 }
 
 function togglePasswordVisibility() {
