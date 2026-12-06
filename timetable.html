@@ -6,8 +6,8 @@
         
         <style>
             body{
-                background-color: #FFF8E7;
-                font-family: Arial,sans-serif;   
+                background-color: #F2EFE9;
+                font-family: Arial, Helvetica, sans-serif;   
             }
 
             .main-topic{
@@ -176,12 +176,17 @@
                 
             </div>
         </header>
+
+        <!--StudyFlow Logo-->
+            <div class="studyflowLogo">
+                <img class="studylogo" src="images/logo.png" alt="studyflow logo">
+            </div>
         
         <div class="main-bar">
             <h1 class="main-topic">Weekly Timetable</h1>
             
             <!--form-section-->
-            <form class="selections">
+            <form class="selections" onsubmit="addTask(event);return false;">
                 
                 <!--day_selector-->
                 <select id ="day" required>
@@ -260,7 +265,7 @@
                         <span>RUHUNA <small>Study Flow</small></span>
                     </a>
                     <p> Group 8 - University of Ruhuna</p>
-                    <p> 2026 Ruhuna Study flow</p>
+                    <p> &copy;2026 Ruhuna Study flow</p>
                 </div>
         </footer>
 
@@ -290,14 +295,14 @@
                 //cells for each day
                 for (let j = 0; j < days.length; j++) {
                     const cell = document.createElement("td");   //cell for each day
-                    cell.id = days[j] + "-" + timeslots[i];  //setting the id for each cell
+                    cell.id = days[j] + "-" + timeslots[i];  //setting the id for each cell while generating the table
                     row.appendChild(cell);  //adding the cell to the row
                 }
                 times.appendChild(row);   //adding the row to the table body
             }
 
             //Add task to the table
-            form.addEventListener("submit", function(event) {
+            function addTask(event) {
                 event.preventDefault();  //preventing the default form submission
 
                 const selectedDay = daySelect.value;  //getting the selected day
@@ -309,30 +314,30 @@
                     return false;
                 }
 
-                const cellId = selectedDay + "-" + selectedTime ;  //creating the cell id
-                const selectedcell = document.getElementById(cellId);  //getting the cell by id
+                const targetId = selectedDay + "-" + selectedTime ;  //creating the target cell id for the task to be added
+                const selectedcell = document.getElementById(targetId);  //getting the cell by id
                 if(selectedcell) {
                     const Note = document.createElement("div");  //creating a ndivision for the task
                     Note.className = "task-note"; 
                     Note.textContent = task;  //setting the task text
                     selectedcell.appendChild(Note);    //adding the task to the cell
 
-                //delete task
-                const delBtn = document.createElement("button");  //creating a delete button
-                delBtn.type = "button";  
-                delBtn.innerHTML = "x";  
-                delBtn.className = "delete-btn";
-                delBtn.addEventListener("click", function() {  //adding an event listener to the delete button
-                    Note.remove();  //removing the task from the cell
-                });
-                Note.appendChild(delBtn);
+                    //delete task
+                    const delBtn = document.createElement("button");  //creating a delete button
+                    delBtn.type = "button";  
+                    delBtn.innerHTML = "x";  
+                    delBtn.className = "delete-btn";
+                    delBtn.addEventListener("click", function() {  //adding an event listener to the delete button
+                        Note.remove();  //removing the task from the cell
+                    });
+                    Note.appendChild(delBtn);
                 } else {
                     alert("Invalid cell selection.");
                 }
                 taskInput.value = "";
                 taskInput.focus();
 
-            });
+            };
 
 
         </script>
