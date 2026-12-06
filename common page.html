@@ -15,7 +15,6 @@
 <body>
 
 <!--header section-->
-
  <header class="site-header">
             <div class="container header-inner">
                 <a class="brand" href="dashboard.html">
@@ -32,24 +31,37 @@
 
             </div>
  </header>
+ </header>
 
-<!--page content goes here-->
+  <main class="page-content">
+    <div class="welcome-banner">
+      <h1 id="welcomeGreeting">Hello, Student</h1>
+      <p>Welcome back to your StudyFlow workspace.</p>
+    </div>
+  </main>
 
- <main class="page-content"></main>
+  <!--footer section-->
+  
 
-<!--footer section-->
+  <!--footer section-->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="dashboard.html">
+        <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif" alt="Logo"></span>
+        <span>RUHUNA <small>Study Flow</small></span>
+      </a>
+      <p>Group 8 - University of Ruhuna</p>
+      <p>2026 Ruhuna Study flow</p>
+    </div>
+  </footer>
 
- <footer class="site-footer">
-                <div class="container footer-inner">
-                    <a class="brand footer-brand" href="dashboard.html">
-                        <span class="brand-mark"><img class="logo" src="images/logo backgroud removed.gif" alt="Ruhuna Study Flow Logo"></span>
-                        <span>RUHUNA <small>Study Flow</small></span>
-                    </a>
-                    <p> Group 8 - University of Ruhuna</p>
-                    <p> 2026 Ruhuna Study flow</p>
-                </div>
- </footer>
+  <script>
+    const savedName = localStorage.getItem("studyflow_username");
+    const greetingElement = document.getElementById("welcomeGreeting");
 
+    if (savedName && greetingElement) {
+      greetingElement.textContent = "Hello, " + savedName;
+    }
+  </script>
 </body>
-
 </html>

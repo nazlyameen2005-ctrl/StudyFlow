@@ -1,6 +1,6 @@
 :root {
   --bg-canvas: #EAEFEA;
-  --bg-card: white;
+  --bg-card: rgba(247, 245, 238, 0.94);
   --bg-input: #FFFDF7;
   --burgundy: #6B1D1D;
   --burgundy-dark: #4E1313;
@@ -10,7 +10,7 @@
   --text-main: #6B1D1D;
   --text-muted: #6E726E;
   --border-subtle: #DCE2DC;
-  --shadow-card: 0 10px 28px rgba(45, 42, 42, 0.07);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.25);
   --radius-card: 14px;
   --radius-btn: 8px;
 }
@@ -23,9 +23,12 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #FFF8E7;
-    color: #333;
+  font-family: Arial, sans-serif;
+  background-color: #FFF8E7;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 
@@ -64,8 +67,30 @@ body {
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 2.5rem 1.25rem;
+  justify-content: flex-end;
+  padding: 2.5rem 6% 2.5rem 2rem;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url("images/mainpgbg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-card);
+  border-top: 4px solid var(--gold);
+  box-shadow: var(--shadow-card);
+  padding: 2.4rem 2.2rem;
+}
+
+@media (max-width: 768px) {
+  .auth-container {
+    justify-content: center;
+    padding: 2rem 1.25rem;
+  }
 }
 
 .auth-card {
@@ -247,6 +272,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
 }
 
 .site-header .logo {
@@ -259,18 +285,25 @@ body {
 }
 
 .main-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: 2rem;
   align-items: center;
 }
 
 .main-nav a {
-  color: #F2ECEB;
-  text-decoration: none;
+  color: #FFFFFF;
+  font-size: 1.15rem;
   font-weight: 600;
-  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
+.main-nav a:hover {
+  color: var(--gold);
+}
 .site-footer {
   background-color: #420808;
   color: #F2ECEB;
