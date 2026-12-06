@@ -4,7 +4,7 @@
     width: 100%;
     max-width:700px;
     padding:20px;
-    margin:0 auto;
+    margin:10px auto;
     border-radius:12px;
     border-top:4px solid #d4af37; 
     box-shadow:0 4px 12px rgba(0, 0, 0, 0.5);
@@ -45,7 +45,7 @@
 
 #at_displayer{
     width: 100%;
-    min-height:400px ;
+    min-height:180px;
     margin-top:8px;
     box-sizing: border-box;
     border:none;
