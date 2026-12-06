@@ -66,7 +66,10 @@
             alert("please enter a Title !");
             return;
         }
-
+        if(!at_date){
+            alert("Please enter a date !");
+            return;
+        }
         document.getElementById("at_displayer").value+="📌"+at_date +"   "+ at_selection +"  💻 "+at_title+"   "+at_subject+"\n";
 
         var at_selection=document.getElementById("at_selection").selectedIndex=0;
