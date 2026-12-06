@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
 <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Page</title>
     <link rel="stylesheet" href="contact.css">
     <script src="contact.js" defer></script>
+     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -77,5 +76,18 @@
             <p>2026 Ruhuna Study flow</p>
         </div>
     </footer>
+<script>
+    function send_msg()
+{
+    let form = document.getElementById("msg_form");
+    if(form.checkValidity()){
+        document.getElementById("suc_msg").innerHTML ="Message sent successfully! Thank you for contacting us.";
+        form.reset();
+    }
+    else {
+        form.reportValidity();
+    }
+}
+</script>
 </body>
 </html>
