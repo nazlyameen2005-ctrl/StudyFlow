@@ -8,7 +8,10 @@ html {
     scroll-behavior: smooth;
 }
 
- 
+body {
+    background-color: #F2EFE9;
+    font-family:Arial, Helvetica, sans-serif;
+} 
 
 a {
     text-decoration: none;
@@ -27,17 +30,18 @@ a {
 
 .header-inner {
     min-height: 82px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #d6ad32;
+    color: #f4edba;
     font-weight: 600;
     font-family: Arial, Helvetica, sans-serif;
     
@@ -62,7 +66,9 @@ a {
 
 .main-nav {
     display: flex;
+    grid-column: 2;
     align-items: center;
+    justify-content: center;
     gap: 30px;
     
 }
@@ -78,7 +84,7 @@ a {
 }
  
  .site-footer {
-    background:  #3d0b0b;
+    background:  #4e0f0f;
     color: #dde0bf;
     padding: 20px;
     font-size: 16px;
@@ -126,7 +132,7 @@ a {
     }
 
 
-(max-width: 560px){
+@media (max-width: 560px){
 
 .header-inner {
         justify-content: center;
@@ -148,46 +154,17 @@ a {
 .footer-inner {
        column-count: 3;
     }
-}
-html,
-body {
-  height: 100%;
-  margin: 0;
+
 }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+ .studylogo {
+            max-width: 350px;
+            content: center;
 }
 
-.page-content {
-  flex: 1;
-  padding: 2.5rem;
+.studyflowLogo {
+            display: flex;
+            justify-content: center;
+            margin: 50px auto 10px auto;
 }
-
-.site-footer {
-  margin-top: auto;
-}
-
-.welcome-banner {
-  background-color: #FAF6EE;
-  border-top: 4px solid #C99A2E;
-  border-radius: 12px;
-  padding: 1.75rem 2rem;
-  max-width: 1000px;
-  box-shadow: 0 8px 24px rgba(45, 42, 42, 0.06);
-}
-
-.welcome-banner h1 {
-  color: #420808;
-  font-size: 2.5rem;
-  margin-bottom: 0.35rem;
-}
-
-.welcome-banner p {
-  color: #6E726E;
-  font-size: 0.95rem;
-}
-
 
